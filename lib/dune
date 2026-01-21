@@ -1,0 +1,3 @@
+(library
+ (name dune_repro_cerberus)
+ (libraries cerberus-lib))

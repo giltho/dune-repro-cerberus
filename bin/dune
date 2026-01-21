@@ -1,0 +1,4 @@
+(executable
+ (public_name dune-repro-cerberus)
+ (name main)
+ (libraries dune_repro_cerberus))

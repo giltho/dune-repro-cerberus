@@ -1,0 +1,39 @@
+(version dev)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (when %{pkg-self:pinned} (run dune subst))
+     (run %{make} prelude-src)
+     (run
+      dune
+      build
+      -p
+      %{pkg-self:name}
+      --profile=release
+      -j
+      %{jobs}
+      @install))))))
+
+(depends
+ (all_platforms
+  (ocaml
+   dune
+   sha
+   pprint
+   ppx_sexp_conv
+   sexplib
+   cmdliner
+   yojson
+   lem
+   menhir
+   result
+   ppx_deriving
+   zarith)))
+
+(source
+ (fetch
+  (url git+https://github.com/giltho/cerberus#minimize-for-repro)))
+
+(dev)

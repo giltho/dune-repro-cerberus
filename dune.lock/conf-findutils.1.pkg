@@ -1,0 +1,34 @@
+(version 1)
+
+(build
+ (all_platforms ((action (run sh -exc "find . -name .")))))
+
+(depexts
+ ((findutils)
+  (= %{os_family} debian))
+ ((findutils)
+  (= %{os_family} ubuntu))
+ ((findutils)
+  (= %{os_family} fedora))
+ ((findutils)
+  (= %{os_distribution} rhel))
+ ((findutils)
+  (= %{os_distribution} centos))
+ ((findutils)
+  (= %{os_distribution} alpine))
+ ((findutils)
+  (= %{os_distribution} nixos))
+ ((findutils)
+  (or_absorb_undefined_var
+   (= %{os_family} suse)
+   (= %{os_family} opensuse)))
+ ((findutils)
+  (= %{os_distribution} ol))
+ ((findutils)
+  (= %{os_distribution} arch))
+ ((system:findutils)
+  (and_absorb_undefined_var
+   (= %{os} win32)
+   (= %{os_distribution} cygwinports)))
+ ((findutils)
+  (= %{os_distribution} cygwin)))
